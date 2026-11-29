@@ -1,3 +1,4 @@
+import { isNative, googleLoginNative } from '../nativeAuth';
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { useTranslation, Trans } from "react-i18next";
 import { supabase } from "../lib/supabase";
@@ -101,6 +102,7 @@ export default function Auth({ onSuccess, initialIsSignUp, onBack }: AuthProps) 
     setErrorMsg("");
     setIsLoading(true);
     try {
+      if (isNative) { await googleLoginNative(); setIsLoading(false); return; }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {

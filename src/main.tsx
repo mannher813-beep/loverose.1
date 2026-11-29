@@ -1,3 +1,4 @@
+import './nativeAuth';
 import './apiBase';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
